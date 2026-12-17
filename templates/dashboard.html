@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Статистика каталога</h1>
+<div class="actions"><a href="/admin/">Управление</a><a href="?export=csv">Выгрузить жанры в CSV</a></div>
+<section class="numbers"><div>Фильмы<b>{{ films }}</b></div><div>Отзывы<b>{{ reviews }}</b></div><div>Оценки<b>{{ stats.votes }}</b>В среднем {{ stats.score|floatformat:1|default:"—" }}</div></section>
+<h2>Фильмы по жанрам</h2>
+{% for g in genres %}<p>{{ g }} · {{ g.total }}<br><progress value="{{ g.total }}" max="{{ films|default:1 }}"></progress></p>{% endfor %}
+{% endblock %}

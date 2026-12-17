@@ -1,0 +1,4 @@
+<a class="card" href="{% url 'detail' film.pk %}">
+<div class="cover"><img src="{{ film.cover }}" alt="Постер «{{ film.title }}»">
+{% if film.votes %}<b>★ {{ film.average|floatformat:1 }}</b>{% endif %}{% if film.saved %}<i aria-label="В избранном">♥</i>{% endif %}</div>
+<h2>{{ film.title }}</h2><span>{{ film.year }} · {{ film.genres.all|join:", " }}</span></a>

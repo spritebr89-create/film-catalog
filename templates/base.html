@@ -1,0 +1,24 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% firstof heading film.title "Вход" %} · Кадр</title>
+<link href="{% static 'style.css' %}" rel="stylesheet">
+<script src="{% static 'app.js' %}" defer></script></head>
+<body><header><nav>
+<a class="logo" href="{% url 'home' %}"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#ffc351"/><path d="M10 7L24 16L10 25Z" fill="#161719"/></svg>Кадр</a>
+<a {% if section == 'home' %}class="active"{% endif %} href="{% url 'catalog' %}">Каталог</a>
+<a href="{% url 'evening' %}">Кино на вечер</a>
+<a href="{% url 'quiz' %}">Киновикторина</a>
+<span class="spacer"></span>
+<form class="quick" action="{% url 'catalog' %}" role="search">
+<input autocomplete="off" name="q" type="search" placeholder="Поиск по каталогу" aria-label="Быстрый поиск">
+<div id="suggestions"></div></form>
+<button class="link" id="theme" title="Сменить тему" aria-label="Сменить тему">☼</button>
+{% if user.is_authenticated %}
+<a href="{% url 'favorites' %}">Избранное</a>
+<a class="btn" href="{% url 'profile' %}">{{ user.username|truncatechars:12 }}</a>
+{% else %}<a href="{% url 'login' %}">Войти</a><a class="btn" href="{% url 'signup' %}">Регистрация</a>{% endif %}
+</nav></header>
+<main>{% for message in messages %}<p role="status" class="notice">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}</main>
+<footer>Кадр &nbsp; / &nbsp; Кинокаталог &nbsp; · &nbsp; Учебный проект &nbsp; · &nbsp; Оценки включают демонстрационные голоса</footer></body></html>

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}<section class="panel">
+<h1>Удалить «{{ film.title }}»?</h1><p>Оценки и отметки избранного тоже будут удалены. Отменить это действие нельзя.</p>
+<form method="post">{% csrf_token %}<button>Удалить фильм</button> <a href="{% url 'detail' film.pk %}">Отмена</a></form>
+</section>{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="actions">{% if info.avatar %}<img class="avatar" src="{{ info.avatar.url }}" alt="Аватар">{% endif %}<h2>{{ info }}</h2><a href="/profile/edit/">Настройки</a>
+{% if user.is_staff %}<a href="/dashboard/">Статистика</a><a href="/admin/">Управление</a>{% endif %}
+<span class="spacer"></span><form method="post" action="/logout/">{% csrf_token %}<button class="link">Выйти</button></form></div>
+<p>{{ info.bio }}</p>
+<div class="actions tools"><a class="btn" href="/films/new/">＋ Добавить фильм</a><a href="/mine/">Мои фильмы</a><a href="/later/">Хочу посмотреть</a><a href="/seen/">Просмотрено</a><a href="/favorites/">Избранное</a></div>
+<section class="numbers"><div>Просмотрено<b>{{ stats.amount }}</b></div><div>Минут кино<b>{{ stats.total }}</b></div><div>Мои оценки<b>{{ ratings }}</b></div></section>
+{% if genres %}<h2>Жанры просмотренных фильмов</h2><p>{% for g in genres %}<a class="chip" href="/seen/?genre={{ g.pk }}">{{ g }} · {{ g.n }}</a>{% endfor %}</p>{% endif %}
+<div class="actions"><h2>Мои подборки</h2><a href="/collections/new/">＋ Создать</a></div>
+<p>{% for c in collections %}<a class="chip" href="{% url 'collection' c.pk %}">{{ c.title }} · {{ c.films.count }}</a>{% empty %}Соберите подборку для друзей или для следующего вечера.{% endfor %}</p>
+{% if history %}{% include 'row.html' with films=history title='Недавно открывали' %}
+<form method="post" action="/profile/clear/">{% csrf_token %}<button class="link">Очистить историю</button></form>{% endif %}
+{% endblock %}

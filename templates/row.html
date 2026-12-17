@@ -1,0 +1,4 @@
+<section class="rail">
+<div class="actions"><h2>{{ title }}</h2><span class="spacer"></span><button class="arrow" data-dir="-1" aria-label="Назад">‹</button><button class="arrow" data-dir="1" aria-label="Вперёд">›</button></div>
+<div class="strip">{% for film in films %}{% include 'card.html' %}{% endfor %}</div>
+</section>

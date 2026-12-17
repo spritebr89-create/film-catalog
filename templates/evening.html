@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="night"><div class="flag">✦ &nbsp; КИНО НА ВЕЧЕР</div>
+<h1>Какой у вас вечер?</h1>
+<p>Выберите настроение и запас времени. {% if user.is_authenticated %}Уже просмотренные фильмы пропустим.{% else %}Войдите, чтобы исключить просмотренные фильмы.{% endif %}</p>
+<form class="actions">{% for field in form %}<label>{{ field.label }}<br>{{ field }}{{ field.errors }}</label>{% endfor %}
+{% if choice %}<input type="hidden" name="skip" value="{{ choice.pk }}">{% endif %}
+<button>{% if choice %}Подобрать другой{% else %}Подобрать фильм{% endif %}</button></form></section>
+{% if choice %}<article><img src="{{ choice.cover }}" alt="Постер">
+<div><p class="meta">{{ reason }}</p><h1>{{ choice.title }}</h1>
+{{ choice.year }} · {{ choice.duration }} · {{ choice.director }}
+<p>{{ choice.description }}</p><a class="btn" href="{% url 'detail' choice.pk %}">О фильме →</a></div></article>
+{% elif form.is_bound and not form.errors %}<p>Нет подходящих фильмов. Попробуйте увеличить время или сменить настроение.</p>{% endif %}
+{% endblock %}

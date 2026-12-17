@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel quiz"><div class="flag">КИНОВИКТОРИНА &nbsp; · &nbsp; ВЕРНО {{ request.session.wins|default:0 }} ИЗ {{ request.session.rounds|default:0 }}</div>
+<h1>Угадайте фильм по сюжету</h1>
+{% if result %}<div class="notice">{{ result }}</div>{% endif %}
+{% if clue %}<p>{{ clue }}</p><form method="post">{% csrf_token %}{% for f in options %}<button class="secondary" name="answer" value="{{ f.pk }}">{{ f.title }}</button>{% endfor %}</form>
+{% else %}Для игры нужно хотя бы четыре фильма.{% endif %}</section>
+{% endblock %}

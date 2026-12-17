@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{% url 'catalog' %}">← К каталогу</a>
+<article><img src="{{ film.cover }}" alt="Постер «{{ film.title }}»">
+<div><div class="meta">{{ film.year }} &nbsp; / &nbsp; {{ film.duration }} &nbsp; / &nbsp; {% if film.votes %}★ {{ film.average|floatformat:1 }} · оценок {{ film.votes }}{% else %}Пока без оценок{% endif %}</div>
+<h1>{{ film.title }}</h1>{% if film.original %}<p class="help">{{ film.original }}</p>{% endif %}
+{% for g in film.genres.all %}<a class="chip" href="{% url 'catalog' %}?genre={{ g.pk }}">{{ g }}</a>{% endfor %}
+<p>Режиссёр · <a href="{% url 'catalog' %}?director={{ film.director_id }}">{{ film.director }}</a></p>
+{% if film.actors.exists %}<p>В ролях · {% for actor in film.actors.all %}<a href="/catalog/?q={{ actor.name|urlencode }}">{{ actor }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+<a href="https://www.youtube.com/results?search_query={{ film.original|urlencode }}+{{ film.year }}+official+trailer" rel="noreferrer" target="_blank">Искать трейлер на YouTube ↗</a>{% endif %}
+<p>{{ film.description|linebreaksbr }}</p>
+{% if user.is_authenticated %}
+<div class="actions"><form action="{% url 'favorite' film.pk %}" method="post">{% csrf_token %}<button>{% if film.saved %}♥ Убрать из избранного{% else %}♡ В избранное{% endif %}</button></form>
+<form action="{% url 'rate' film.pk %}" method="post">{% csrf_token %}<label aria-label="Ваша оценка">{{ form.score }}</label><button class="secondary">Оценить</button></form></div>
+<form class="actions marks" action="{% url 'shelf' film.pk %}" method="post">{% csrf_token %}
+<button class="chip" name="status" value="later">{% if status.status == 'later' %}✓ {% endif %}Хочу посмотреть</button>
+<button class="chip" name="status" value="seen">{% if status.status == 'seen' %}✓ {% endif %}Просмотрено</button>
+{% if status %}<button class="link" name="status" value="clear">Снять статус</button>{% endif %}</form>
+{% else %}<a href="{% url 'login' %}?next={{ request.path }}">Войдите, чтобы оценить фильм или сохранить его</a>{% endif %}
+<hr><div class="actions"><span>Добавил {{ film.owner }}</span>{% if manage %}<a href="{% url 'edit' film.pk %}">Редактировать</a><a class="danger" href="{% url 'delete' film.pk %}">Удалить</a>{% endif %}</div>
+</div></article>
+
+{% if similar %}{% include 'row.html' with films=similar title='Похожие фильмы' %}{% endif %}
+<section class="feedback"><h2>Отзывы зрителей</h2>
+{% if user.is_authenticated %}{% if mine and not mine.visible %}<p>Отзыв скрыт модератором.</p>{% else %}
+<form action="{% url 'review' film.pk %}" method="post">{% csrf_token %}{{ review_form.as_p }}<button>{% if mine %}Обновить отзыв{% else %}Оставить отзыв{% endif %}</button> {% if mine %}<button class="secondary" name="delete" value="1" formnovalidate>Удалить отзыв</button>{% endif %}</form>{% endif %}
+{% else %}<p><a href="/login/?next={{ request.path }}">Войдите, чтобы написать отзыв</a></p>{% endif %}
+{% for review in reviews %}<div class="review"><b>{{ review.user.profile.nickname|default:review.user.username }}</b> · {{ review.created|date:"d.m.Y" }}
+<p>{{ review.body|linebreaksbr }}</p>
+{% if user.is_authenticated %}<form method="post" action="{% url 'like' review.pk %}">{% csrf_token %}<button class="link">{% if review.liked %}♥{% else %}♡{% endif %} {{ review.total }}</button></form>{% else %}♥ {{ review.total }}{% endif %}</div>
+{% empty %}<p>Пока нет отзывов.</p>{% endfor %}</section>
+{% endblock %}

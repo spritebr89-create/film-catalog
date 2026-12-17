@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel"><h1>{{ heading|default:"Вход" }}</h1>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+{{ form.non_field_errors }}
+{% for field in form %}
+<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}
+{% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}</div>
+{% endfor %}
+<button>{% if signup %}Зарегистрироваться{% elif film or personal %}Сохранить{% else %}Войти{% endif %}</button>
+{% if personal %}<a href="/profile/">Отмена</a>{% if collection.pk %}<div><button class="link danger" name="delete" value="1" formnovalidate onclick="return confirm('Удалить подборку? Фильмы останутся.')">Удалить подборку</button></div>{% endif %}{% elif film.pk %}<a href="{% url 'detail' film.pk %}">Отмена</a>{% elif film %}<a href="{% url 'home' %}">Отмена</a>{% elif signup %}<a href="{% url 'login' %}">Есть аккаунт</a>{% else %}<a href="{% url 'signup' %}">Создать аккаунт</a>{% endif %}
+</form></section>
+{% endblock %}

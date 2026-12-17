@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if hero %}
+<div class="hero"><div class="flag">В ФОКУСЕ</div>
+<h1>{{ hero.title }}</h1>
+<div class="facts">{% if hero.votes %}<strong>★ {{ hero.average|floatformat:1 }}</strong> · {% endif %}{{ hero.year }} · {{ hero.genres.all|join:", " }} · {{ hero.duration }}</div>
+<p>{{ hero.description|truncatechars:177 }}</p>
+<div class="actions"><a class="btn" href="{% url 'detail' hero.pk %}">О фильме &nbsp; →</a><a class="btn glass" href="{% url 'evening' %}">✦ &nbsp;Подобрать кино</a></div></div>
+{% endif %}
+<div class="ribbon">{% for g in genres %}<a class="chip" href="{% url 'catalog' %}?genre={{ g.pk }}">{{ g }}</a>{% empty %}Пока нет фильмов. Заполните справочники через панель управления.{% endfor %}</div>
+{% for title, films in rows %}{% if films %}{% include "row.html" %}{% endif %}{% endfor %}
+{% endblock %}
